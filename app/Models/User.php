@@ -27,6 +27,11 @@ class User extends Authenticatable
         return $this->hasMany(Order::class);
     }
 
+    public function store()
+    {
+        return $this->hasOne(Store::class);
+    }
+
     /**
      * The attributes that should be hidden for serialization.
      *

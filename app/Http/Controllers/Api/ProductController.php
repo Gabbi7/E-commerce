@@ -12,7 +12,7 @@ class ProductController extends Controller
      */
     public function index()
     {
-        //
+        return response()->json(\App\Models\Product::where('is_active', true)->get());
     }
 
     /**
@@ -28,7 +28,7 @@ class ProductController extends Controller
      */
     public function show(string $id)
     {
-        //
+        return response()->json(\App\Models\Product::with('store')->findOrFail($id));
     }
 
     /**

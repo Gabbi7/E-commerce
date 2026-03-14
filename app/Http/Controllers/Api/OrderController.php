@@ -46,4 +46,21 @@ class OrderController extends Controller
     {
         //
     }
+
+    public function salesReport()
+    {
+        $storeId = auth()->user()->store->id;
+        $sales = \App\Models\OrderItem::whereHas('product', function ($query) use ($storeId) {
+            $query->where('store_id', $storeId);
+        })->get();
+
+        return response()->json([
+            'total_sales' => $sales->sum('price'),
+            'total_items' => $sales->count(),
+            'sales_by_product' => $sales->groupBy('product_name')->map(fn($group) => [
+                'count' => $group->count(),
+                'sum' => $group->sum('price'),
+            ]),
+        ]);
+    }
 }

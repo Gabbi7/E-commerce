@@ -8,6 +8,7 @@ class Product extends Model
 {
     protected $fillable = [
         'name',
+        'store_id',
         'description',
         'price',
         'image_url',
@@ -17,4 +18,9 @@ class Product extends Model
         'is_active',
         'sold_count',
     ];
+
+    public function store()
+    {
+        return $this->belongsTo(Store::class);
+    }
 }

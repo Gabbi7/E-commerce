@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-            $table->string('role')->default('user'); // 'user' or 'admin'
+            $table->string('role')->default('Buyer'); // 'Buyer' or 'Seller'
             $table->string('mobile_number')->nullable();
             $table->text('address')->nullable();
             $table->string('profile_image')->nullable();
